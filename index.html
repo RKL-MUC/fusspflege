@@ -12,6 +12,9 @@
     <div class="utility-inner">
       <span class="utility-badge">Dorota Pawelek · Geprüfte Fachfußpflegerin</span>
       <div class="utility-actions">
+        <a href="./datenschutz.html" id="link-privacy-top" class="btn-ghost link-btn">
+          Datenschutzinformation
+        </a>
         <button type="button" id="btn-toggle-preview" class="btn-ghost" aria-pressed="false">
           DIN-A4-Druckvorschau anzeigen
         </button>
@@ -285,9 +288,29 @@
               <label class="checkbox-row privacy-consent" for="chk-datenschutz">
                 <input type="checkbox" id="chk-datenschutz" name="datenschutz">
                 <span>
-                  Ich willige ein, dass meine oben eingegebenen Angaben zur Termin- und Leistungsabwicklung elektronisch an Dorota Pawelek Mobile Fußpflege übermittelt und gespeichert werden.
+                  Ich willige ein, dass meine oben eingegebenen Angaben gemäß der
+                  <a href="./datenschutz.html" id="link-privacy-inline" target="_blank" rel="noopener">Datenschutzinformation</a>
+                  (druckbar &amp; als PDF verfügbar) zur Termin- und Leistungsabwicklung elektronisch an Dorota Pawelek Mobile Fußpflege übermittelt und gespeichert werden.
                 </span>
               </label>
+
+              <div class="customer-copy-box">
+                <label class="checkbox-row" for="chk-send-copy">
+                  <input type="checkbox" id="chk-send-copy" name="sendCopy">
+                  <span>
+                    Mir die <strong>Datenschutzinformation</strong> sowie eine <strong>Kopie meiner Einverständniserklärung</strong> als PDF per E-Mail zusenden
+                  </span>
+                </label>
+                <div class="field-group customer-copy-email-wrap" id="copy-email-wrap" hidden>
+                  <input
+                    type="email"
+                    id="inp-copy-email"
+                    name="copyEmail"
+                    placeholder="Ihre E-Mail-Adresse für die PDF-Zusendung"
+                    aria-label="Ihre E-Mail-Adresse für die PDF-Zusendung"
+                  >
+                </div>
+              </div>
 
               <button type="button" id="btn-submit-digital" class="btn-secondary">
                 Digital übermitteln
@@ -307,7 +330,8 @@
       <footer class="screen-footer">
         <div>
           <strong>Dorota Pawelek Mobile Fußpflege</strong><br>
-          Forellenstraße 17 · 82223 Eichenau
+          Forellenstraße 17 · 82223 Eichenau<br>
+          <a href="./datenschutz.html" id="link-privacy-footer">Datenschutzinformation (Druck &amp; PDF-Versand)</a>
         </div>
         <div>
           Telefon: <a href="tel:+491636986255">0163 6986255</a><br>

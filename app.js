@@ -40,6 +40,9 @@
   const inpDatum = document.getElementById("inp-datum");
 
   const chkDatenschutz = document.getElementById("chk-datenschutz");
+  const chkSendCopy = document.getElementById("chk-send-copy");
+  const copyEmailWrap = document.getElementById("copy-email-wrap");
+  const inpCopyEmail = document.getElementById("inp-copy-email");
   const validationBanner = document.getElementById("validation-banner");
   const validationList = document.getElementById("validation-list");
   const submitStatus = document.getElementById("submit-status");
@@ -100,6 +103,15 @@
   const footerLink = document.getElementById("footer-email-link");
   footerLink.textContent = CONTACT_EMAIL;
   footerLink.href = "mailto:" + CONTACT_EMAIL;
+
+  // ?ort=... Parameter an Datenschutz-Links weitergeben
+  if (window.location.search) {
+    const privacyHref = "./datenschutz.html" + window.location.search;
+    ["link-privacy-top", "link-privacy-inline", "link-privacy-footer"].forEach(function (id) {
+      const el = document.getElementById(id);
+      if (el) el.href = privacyHref;
+    });
+  }
 
   // Aktuelles Tagesdatum vorbelegen (TT.MM.JJJJ)
   function formatTodayDE() {
@@ -243,8 +255,24 @@
       chkRechnungMail.checked = true;
     }
     inpRechnungEmail.classList.remove("input-error");
+    if (chkSendCopy && chkSendCopy.checked && inpCopyEmail && !inpCopyEmail.dataset.userEdited) {
+      inpCopyEmail.value = inpRechnungEmail.value.trim();
+    }
     syncPrintSheet();
   });
+
+  if (chkSendCopy && copyEmailWrap && inpCopyEmail) {
+    chkSendCopy.addEventListener("change", function () {
+      copyEmailWrap.hidden = !chkSendCopy.checked;
+      if (chkSendCopy.checked && !inpCopyEmail.value.trim() && inpRechnungEmail.value.trim()) {
+        inpCopyEmail.value = inpRechnungEmail.value.trim();
+      }
+    });
+    inpCopyEmail.addEventListener("input", function () {
+      inpCopyEmail.dataset.userEdited = inpCopyEmail.value.trim() ? "1" : "";
+      inpCopyEmail.classList.remove("input-error");
+    });
+  }
 
   // Rolle des Unterzeichners
   function getSelectedRole() {
@@ -308,7 +336,9 @@
       datum: datum,
       ortDatum: ortDatumCombined,
       hasSignature: hasSignature,
-      signatureDataUrl: hasSignature ? (savedSignatureDataUrl || canvas.toDataURL("image/png")) : ""
+      signatureDataUrl: hasSignature ? (savedSignatureDataUrl || canvas.toDataURL("image/png")) : "",
+      sendCopyToCustomer: Boolean(chkSendCopy && chkSendCopy.checked),
+      customerCopyEmail: chkSendCopy && chkSendCopy.checked && inpCopyEmail ? inpCopyEmail.value.trim() : ""
     };
   }
 
@@ -386,6 +416,8 @@
     setTimeout(function () {
       inpDatum.value = formatTodayDE();
       signerNameWrap.hidden = true;
+      if (copyEmailWrap) copyEmailWrap.hidden = true;
+      if (inpCopyEmail) delete inpCopyEmail.dataset.userEdited;
       clearValidationErrors();
       submitStatus.hidden = true;
       clearSignature();
@@ -447,6 +479,13 @@
 
     if (requirePrivacyConsent && !chkDatenschutz.checked) {
       addError("Für die digitale Übermittlung bestätigen Sie bitte kurz den Datenschutz-Hinweis.", chkDatenschutz, false);
+    }
+
+    if (requirePrivacyConsent && d.sendCopyToCustomer) {
+      const copyEmailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+      if (!d.customerCopyEmail || !copyEmailRegex.test(d.customerCopyEmail)) {
+        addError("Für die PDF-Zusendung per E-Mail geben Sie bitte Ihre gültige E-Mail-Adresse ein.", inpCopyEmail, false);
+      }
     }
 
     if (errors.length > 0) {

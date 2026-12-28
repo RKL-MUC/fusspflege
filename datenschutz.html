@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Datenschutzinformation – Dorota Pawelek Mobile Fußpflege</title>
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body class="privacy-page">
+  <!-- Obere Aktionsleiste (nur Bildschirm) -->
+  <div class="top-utility-bar no-print">
+    <div class="utility-inner">
+      <span class="utility-badge">Dorota Pawelek · Geprüfte Fachfußpflegerin</span>
+      <div class="utility-actions">
+        <a href="./index.html" id="link-back-top" class="btn-ghost link-btn">
+          ← Zurück zur Einverständniserklärung
+        </a>
+        <button type="button" id="btn-print-privacy-top" class="btn-ghost">
+          Drucken / Als PDF speichern
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Aktionskarten: Drucken & PDF per E-Mail anfordern (nur Bildschirm) -->
+  <section class="screen-container privacy-actions-container no-print" aria-label="Druck- und Versandoptionen">
+    <div class="action-cards">
+      <div class="action-card primary-card">
+        <div>
+          <h3>Datenschutzinformation ausdrucken / PDF</h3>
+          <p>
+            Druckt dieses Dokument inklusive Logo übersichtlich auf <strong>2 DIN-A4-Seiten</strong> (1 Blatt bei Vorder- und Rückseitendruck) oder speichert es lokal als PDF.
+          </p>
+        </div>
+        <button type="button" id="btn-print-privacy" class="btn-primary">
+          Jetzt ausdrucken / Als PDF speichern
+        </button>
+      </div>
+
+      <div class="action-card secondary-card">
+        <div>
+          <h3>Als PDF per E-Mail zusenden lassen</h3>
+          <p>
+            Geben Sie Ihre E-Mail-Adresse ein – wir senden Ihnen die Datenschutzinformation sofort kostenfrei als PDF-Dokument zu.
+          </p>
+        </div>
+
+        <form id="privacy-mail-form" class="privacy-mail-form" novalidate>
+          <!-- Honeypot gegen Bots -->
+          <div class="hp-field" aria-hidden="true">
+            <label for="inp-privacy-hp">Website</label>
+            <input type="text" id="inp-privacy-hp" name="website" tabindex="-1" autocomplete="off">
+          </div>
+
+          <div class="privacy-mail-row">
+            <input
+              type="email"
+              id="inp-privacy-email"
+              name="email"
+              placeholder="Ihre E-Mail-Adresse (z. B. name@beispiel.de)"
+              aria-label="Ihre E-Mail-Adresse"
+              required
+            >
+            <button type="submit" id="btn-send-privacy-mail" class="btn-secondary btn-nowrap">
+              PDF zusenden
+            </button>
+          </div>
+          <div id="privacy-mail-status" class="submit-status" role="status" aria-live="polite" hidden></div>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- DRUCKFERTIGES DOKUMENT (Bildschirm + 2-Seiten-DIN-A4-Druck) -->
+  <main class="privacy-doc-wrapper">
+    <article id="privacy-doc" class="privacy-doc">
+      <header class="privacy-doc-header">
+        <div class="privacy-doc-title-wrap">
+          <h1>Datenschutzinformation für Kunden</h1>
+          <p class="privacy-doc-subtitle">Gemäß Art. 13 Datenschutz-Grundverordnung (DSGVO)</p>
+        </div>
+        <div class="privacy-doc-logo-wrap">
+          <img src="./assets/logo.png" alt="Dorota Pawelek – geprüfte Fachfußpflegerin" class="privacy-doc-logo">
+        </div>
+      </header>
+
+      <div class="privacy-doc-content">
+        <p>Sehr geehrte Kundin, sehr geehrter Kunde,</p>
+        <p>
+          der Schutz Ihrer personenbezogenen Daten ist mir wichtig. Nachfolgend informiere ich Sie darüber, wie ich Ihre Daten im Rahmen meiner Tätigkeit als mobile Fußpflege verarbeite.
+        </p>
+
+        <section class="privacy-section">
+          <h2>1. Name und Kontaktdaten des Verantwortlichen</h2>
+          <p>Verantwortlich für die Datenverarbeitung ist:</p>
+          <p class="privacy-address-box">
+            <strong>Dorota Pawelek, mobile Fußpflege</strong><br>
+            Forellenstraße 17 · 82223 Eichenau<br>
+            Telefon: 0163 6986255 · E-Mail:
+            <a id="privacy-body-email" href="mailto:dorota.pawelek.fusspflege@gmail.com">dorota.pawelek.fusspflege@gmail.com</a>
+          </p>
+        </section>
+
+        <section class="privacy-section">
+          <h2>2. Zweck der Verarbeitung und Rechtsgrundlagen</h2>
+          <p>Ich verarbeite Ihre personenbezogenen Daten zu folgenden Zwecken:</p>
+          <ul>
+            <li>
+              <strong>Durchführung der kosmetischen Fußpflege:</strong> Zur Terminvereinbarung, Anfahrt (insbesondere bei Besuchen in Pflegeheimen oder privat) und zur Erbringung der gewünschten Dienstleistung.
+            </li>
+            <li>
+              <strong>Rechnungsstellung und Buchhaltung:</strong> Zur Erstellung korrekter Rechnungen und zur Erfüllung steuerrechtlicher Pflichten.
+            </li>
+            <li>
+              <strong>Kundenkartei:</strong> Zur Dokumentation des Pflegezustandes (z. B. um den Verlauf zu sehen oder Unverträglichkeiten zu notieren), um eine gleichbleibende Qualität zu gewährleisten.
+            </li>
+          </ul>
+          <p><strong>Die Rechtsgrundlagen hierfür sind:</strong></p>
+          <ul>
+            <li>
+              <strong>Vertragserfüllung (Art. 6 Abs. 1 lit. b DSGVO):</strong> Die Daten sind notwendig, um den Behandlungsvertrag mit Ihnen zu erfüllen.
+            </li>
+            <li>
+              <strong>Rechtliche Verpflichtung (Art. 6 Abs. 1 lit. c DSGVO):</strong> Ich bin gesetzlich verpflichtet, Rechnungen und steuerliche Unterlagen aufzubewahren.
+            </li>
+          </ul>
+        </section>
+
+        <section class="privacy-section">
+          <h2>3. Welche Daten werden erhoben?</h2>
+          <p>Ich erhebe und speichere folgende Daten:</p>
+          <ul>
+            <li>Stammdaten (Name, Vorname, Anschrift oder Zimmer-Nr.).</li>
+            <li>Kontaktdaten (Telefonnummer, ggf. E-Mail).</li>
+            <li>Ggf. Daten des gesetzlichen Betreuers oder Angehörigen (falls die Rechnung dorthin geht).</li>
+            <li>Leistungsdaten (Datum der Behandlung, Art der durchgeführten kosmetischen Pflege).</li>
+            <li>
+              <em>Sofern für die sichere Behandlung notwendig:</em> Gesundheitsbezogene Hinweise (z. B. Diabetes-Status, Blutverdünner, Allergien, motorische Einschränkungen), um Verletzungen zu vermeiden (gem. Art. 9 Abs. 2 lit. h bzw. lit. a DSGVO).
+            </li>
+            <li>
+              Freiwillig auf Formularen angegebene Zusatzdaten (z. B. Geburtsdatum zur eindeutigen Zuordnung bei Namensgleichheit) werden auf Grundlage Ihrer Einwilligung (Art. 6 Abs. 1 lit. a DSGVO) verarbeitet und gespeichert.
+            </li>
+          </ul>
+        </section>
+
+        <section class="privacy-section">
+          <h2>4. Empfänger der Daten</h2>
+          <p>
+            Ich behandle Ihre Daten vertraulich. Eine Weitergabe an Dritte erfolgt nur, wenn dies zur Erfüllung meiner Aufgaben zwingend nötig ist:
+          </p>
+          <ul>
+            <li><strong>Steuerberater / Finanzamt:</strong> Zur Erfüllung steuerrechtlicher Pflichten.</li>
+            <li><strong>Bankinstitute:</strong> Bei Überweisungen.</li>
+            <li>
+              <strong>Pflegeheimverwaltung:</strong> Nur soweit organisatorisch notwendig (z. B. Terminabsprache), jedoch keine Weitergabe von vertraulichen Behandlungsdetails ohne Ihre Zustimmung.
+            </li>
+          </ul>
+          <p>Eine Übermittlung in Drittländer (außerhalb der EU) findet nicht statt.</p>
+        </section>
+
+        <section class="privacy-section">
+          <h2>5. Dauer der Speicherung</h2>
+          <p>Ich speichere Ihre Daten so lange, wie sie für die oben genannten Zwecke erforderlich sind:</p>
+          <ul>
+            <li><strong>Rechnungsdaten:</strong> 10 Jahre (gesetzliche Aufbewahrungsfrist nach § 147 AO).</li>
+            <li>
+              <strong>Karteikarten/Behandlungsdaten:</strong> In der Regel 10 Jahre nach der letzten Behandlung, um bei Rückfragen oder erneuter Behandlung Auskunft geben zu können.
+            </li>
+          </ul>
+        </section>
+
+        <section class="privacy-section">
+          <h2>6. Ihre Rechte</h2>
+          <p>Sie haben gegenüber mir folgende Rechte nach der DSGVO:</p>
+          <ul>
+            <li><strong>Auskunft:</strong> Sie können Auskunft über Ihre von mir verarbeiteten personenbezogenen Daten verlangen.</li>
+            <li>
+              <strong>Berichtigung:</strong> Sie können die Berichtigung unrichtiger oder Vervollständigung Ihrer bei mir gespeicherten Daten verlangen.
+            </li>
+            <li>
+              <strong>Löschung:</strong> Sie können die Löschung Ihrer gespeicherten Daten verlangen, soweit nicht die Verarbeitung zur Erfüllung einer rechtlichen Verpflichtung (z. B. Aufbewahrung von Rechnungen für das Finanzamt) erforderlich ist.
+            </li>
+            <li>
+              <strong>Einschränkung der Verarbeitung:</strong> Unter bestimmten Voraussetzungen können Sie die Einschränkung der Verarbeitung Ihrer Daten verlangen.
+            </li>
+            <li><strong>Widerspruch:</strong> Sie können der Verarbeitung Ihrer Daten widersprechen.</li>
+          </ul>
+        </section>
+
+        <section class="privacy-section">
+          <h2>7. Beschwerderecht</h2>
+          <p>
+            Sollten Sie der Ansicht sein, dass die Verarbeitung Ihrer personenbezogenen Daten gegen Datenschutzrecht verstößt, haben Sie das Recht, sich bei einer Datenschutzaufsichtsbehörde zu beschweren.
+          </p>
+        </section>
+      </div>
+
+      <footer class="privacy-doc-footer">
+        <div>
+          <div>Dorota Pawelek Mobile Fußpflege</div>
+          <div>Forellenstraße 17 · 82223 Eichenau</div>
+        </div>
+        <div>
+          <div>Telefon: 0163 6986255</div>
+          <div>Mail: <span id="privacy-footer-email" class="print-mail-link">dorota.pawelek.fusspflege@gmail.com</span></div>
+          <div>Steuernummer: 117/257/40923</div>
+        </div>
+      </footer>
+    </article>
+
+    <div class="privacy-bottom-back no-print">
+      <a href="./index.html" id="link-back-bottom" class="btn-small-outline link-btn-dark">
+        ← Zurück zur Einverständniserklärung
+      </a>
+    </div>
+  </main>
+
+  <script src="./config.js"></script>
+  <script src="./datenschutz.js"></script>
+</body>
+</html>
