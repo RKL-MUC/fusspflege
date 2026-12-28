@@ -1,0 +1,491 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Einverständniserklärung Dienstleistungen – Dorota Pawelek Fußpflege</title>
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <!-- Obere Aktionsleiste (nur Bildschirm) -->
+  <div class="top-utility-bar no-print">
+    <div class="utility-inner">
+      <span class="utility-badge">Dorota Pawelek · Geprüfte Fachfußpflegerin</span>
+      <div class="utility-actions">
+        <button type="button" id="btn-toggle-preview" class="btn-ghost" aria-pressed="false">
+          DIN-A4-Druckvorschau anzeigen
+        </button>
+        <button type="button" id="btn-print-blank" class="btn-ghost">
+          Leeres Formular drucken
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- BILDSCHIRM-FORMULAR -->
+  <main id="screen-view" class="screen-container no-print">
+    <div class="form-card">
+      <!-- Kopfbereich mit Original-Logo -->
+      <header class="form-header">
+        <div class="header-text">
+          <h1>Einverständniserklärung Dienstleistungen</h1>
+          <p class="salutation">
+            Sehr geehrte Bewohnerinnen und Bewohner, Betreuerinnen und Betreuer, liebe Angehörige,
+          </p>
+          <p class="intro-text">
+            ich heiße Dorota und biete <strong id="screen-location-phrase">im Wohnzentrum ArcheNoris in Gernlinden</strong>
+            Maniküre- und Pediküre-Dienstleistungen an.<br>
+            Sind Sie interessiert?
+          </p>
+        </div>
+        <div class="header-logo">
+          <img src="./assets/logo.png" alt="Dorota Pawelek – geprüfte Fachfußpflegerin">
+        </div>
+      </header>
+
+      <!-- Fehler-Zusammenfassung bei fehlenden Pflichtfeldern -->
+      <div id="validation-banner" class="validation-banner" role="alert" hidden>
+        <strong>Bitte prüfen Sie folgende Angaben:</strong>
+        <ul id="validation-list"></ul>
+      </div>
+
+      <form id="consent-form" novalidate>
+        <!-- 1. Leistungsauswahl & Preise -->
+        <section class="form-section" aria-labelledby="sec-services">
+          <div class="section-heading">
+            <h2 id="sec-services">1. Gewünschte Dienstleistungen <span class="req-star" title="Mindestens eine Leistung auswählen">*</span></h2>
+            <p class="section-sub">Ja, ich möchte:</p>
+          </div>
+
+          <div class="service-options" id="services-group">
+            <label class="service-box" for="chk-pedikuere">
+              <input type="checkbox" id="chk-pedikuere" name="pedikuere">
+              <div class="service-content">
+                <div class="service-title-row">
+                  <span class="service-title">dass eine Pediküre durchgeführt wird.</span>
+                  <span class="price-pill">45,00 €</span>
+                </div>
+                <ul class="service-bullets">
+                  <li>Fußbad, Fußnägel schneiden und feilen, Hornhautentfernung</li>
+                  <li>Hühneraugenbehandlung und -entfernung <span class="muted-note">(bei Bedarf zzgl. 10,00 €)</span></li>
+                  <li>Fußcreme mit Fußmassage</li>
+                </ul>
+              </div>
+            </label>
+
+            <label class="service-box" for="chk-manikuere">
+              <input type="checkbox" id="chk-manikuere" name="manikuere">
+              <div class="service-content">
+                <div class="service-title-row">
+                  <span class="service-title">dass eine Maniküre durchgeführt wird.</span>
+                  <span class="price-pill">15,00 €</span>
+                </div>
+                <ul class="service-bullets">
+                  <li>Fingernägel schneiden und feilen</li>
+                  <li>Handcreme mit Massage</li>
+                </ul>
+              </div>
+            </label>
+          </div>
+
+          <div class="info-grid">
+            <div class="price-card">
+              <h3>Preise im Überblick</h3>
+              <dl class="price-list">
+                <div><dt>Pediküre:</dt><dd>45,00 €</dd></div>
+                <div><dt>Hühnerauge (bei Bedarf):</dt><dd>10,00 €</dd></div>
+                <div><dt>Maniküre:</dt><dd>15,00 €</dd></div>
+                <div><dt>Postalischer Rechnungsversand:</dt><dd>1,00 €</dd></div>
+              </dl>
+            </div>
+            <div class="turnus-card">
+              <h3>Turnus &amp; Hinweis</h3>
+              <p>
+                <strong>Alle 6 bis 8 Wochen. Kein Abo!</strong><br>
+                Bei einem längeren Zeitraum ist der Arbeitsaufwand höher und muss durch einen Zuschlag nach Absprache bezahlt werden.
+              </p>
+            </div>
+          </div>
+        </section>
+
+        <!-- 2. Angaben zur behandelten Person -->
+        <section class="form-section" aria-labelledby="sec-person">
+          <div class="section-heading">
+            <h2 id="sec-person">2. Angaben zur behandelten Person</h2>
+          </div>
+
+          <div class="field-grid two-cols">
+            <div class="field-group">
+              <label for="inp-vorname">Vorname <span class="badge-required">Pflichtfeld</span></label>
+              <input type="text" id="inp-vorname" name="vorname" autocomplete="given-name" placeholder="z. B. Maria" required>
+            </div>
+
+            <div class="field-group">
+              <label for="inp-nachname">Nachname <span class="badge-required">Pflichtfeld</span></label>
+              <input type="text" id="inp-nachname" name="nachname" autocomplete="family-name" placeholder="z. B. Mustermann" required>
+            </div>
+
+            <div class="field-group">
+              <label for="inp-geburtsdatum">Geburtsdatum <span class="badge-optional">freiwillig</span></label>
+              <input type="text" id="inp-geburtsdatum" name="geburtsdatum" inputmode="numeric" placeholder="z. B. 14.05.1940 (optional)">
+              <span class="field-hint">Freiwillige Angabe (hilft bei Namensgleichheit).</span>
+            </div>
+
+            <div class="field-group">
+              <label for="inp-zimmer">Zimmernummer <span class="badge-required">Pflichtfeld</span></label>
+              <div class="input-with-chip">
+                <input type="text" id="inp-zimmer" name="zimmer" placeholder="z. B. 204 oder „keins“" required>
+                <button type="button" id="btn-no-room" class="chip-button" title="„keins“ eintragen">
+                  Kein Zimmer („keins“)
+                </button>
+              </div>
+              <span class="field-hint">Falls keine Zimmernummer vorhanden ist, bitte <strong>keins</strong> eintragen.</span>
+            </div>
+          </div>
+
+          <!-- Erschwerte Behandlung -->
+          <div class="special-condition-box">
+            <label class="checkbox-row" for="chk-erschwert">
+              <input type="checkbox" id="chk-erschwert" name="erschwert">
+              <span>
+                <strong>erschwerte Behandlung</strong>
+                <span class="muted-note">(z. B. unkontrolliertes starkes Zittern)</span>
+              </span>
+            </label>
+            <div class="field-group conditional-indent" id="erschwert-details-wrap">
+              <label for="inp-erschwert-art">Art der erschwerten Behandlung <span class="muted-note">(ev. Aufpreis nach Absprache)</span></label>
+              <input type="text" id="inp-erschwert-art" name="erschwertArt" placeholder="Bitte kurz beschreiben, z. B. starkes Zittern / Demenz / Bettlägerigkeit">
+            </div>
+          </div>
+        </section>
+
+        <!-- 3. Abrechnung & Rechnungsadresse -->
+        <section class="form-section" aria-labelledby="sec-billing">
+          <div class="section-heading">
+            <h2 id="sec-billing">3. Abweichende Rechnungsadresse &amp; Rechnungsversand</h2>
+            <p class="section-sub">Nur ausfüllen, wenn <strong>nicht</strong> in bar gegen Quittung bezahlt wird.</p>
+          </div>
+
+          <div class="field-grid two-cols">
+            <div class="field-group">
+              <label for="inp-rechnung-name">Vor- und Nachname (Rechnungsempfänger) <span class="badge-optional">optional</span></label>
+              <input type="text" id="inp-rechnung-name" name="rechnungName" placeholder="z. B. Thomas Mustermann">
+            </div>
+
+            <div class="field-group">
+              <label for="inp-rechnung-telefon">Telefon für Rückfragen <span class="badge-optional">optional</span></label>
+              <input type="tel" id="inp-rechnung-telefon" name="rechnungTelefon" placeholder="z. B. 08142 123456">
+            </div>
+
+            <div class="field-group">
+              <label for="inp-rechnung-strasse">Straße und Hausnummer <span class="badge-optional">optional</span></label>
+              <input type="text" id="inp-rechnung-strasse" name="rechnungStrasse" placeholder="z. B. Hauptstraße 12">
+            </div>
+
+            <div class="field-group">
+              <label for="inp-rechnung-ort">PLZ und Ort <span class="badge-optional">optional</span></label>
+              <input type="text" id="inp-rechnung-ort" name="rechnungOrt" placeholder="z. B. 82216 Maisach / Gernlinden">
+            </div>
+          </div>
+
+          <div class="email-billing-box">
+            <label class="checkbox-row" for="chk-rechnung-mail">
+              <input type="checkbox" id="chk-rechnung-mail" name="rechnungPerMail">
+              <span><strong>Rechnungsversand per E-Mail</strong> <span class="muted-note">(kostenlos statt 1,00 € Postversand)</span></span>
+            </label>
+            <div class="field-group conditional-indent" id="mail-details-wrap">
+              <label for="inp-rechnung-email">E-Mail-Adresse für Rechnung <span id="badge-email-req" class="badge-optional">bei E-Mail-Versand Pflicht</span></label>
+              <input type="email" id="inp-rechnung-email" name="rechnungEmail" placeholder="name@beispiel.de">
+            </div>
+          </div>
+        </section>
+
+        <!-- 4. Datum & Unterschrift -->
+        <section class="form-section" aria-labelledby="sec-signature">
+          <div class="section-heading">
+            <h2 id="sec-signature">4. Datum &amp; Unterschrift</h2>
+          </div>
+
+          <div class="field-group">
+            <label>Unterzeichnet durch</label>
+            <div class="role-selector" role="radiogroup" aria-label="Unterzeichnet durch">
+              <label class="role-option">
+                <input type="radio" name="unterzeichnerRolle" value="Bewohner/in" checked>
+                <span>Bewohner/in selbst</span>
+              </label>
+              <label class="role-option">
+                <input type="radio" name="unterzeichnerRolle" value="Betreuer/in">
+                <span>Betreuer/in</span>
+              </label>
+              <label class="role-option">
+                <input type="radio" name="unterzeichnerRolle" value="Angehörige/r">
+                <span>Angehörige/r / Bevollmächtigte/r</span>
+              </label>
+            </div>
+          </div>
+
+          <div class="field-group" id="signer-name-wrap" hidden>
+            <label for="inp-unterzeichner-name">Vor- und Nachname der unterzeichnenden Person <span class="badge-optional">empfohlen</span></label>
+            <div class="input-with-chip">
+              <input type="text" id="inp-unterzeichner-name" name="unterzeichnerName" placeholder="Name der Betreuerin / des Betreuers bzw. Angehörigen">
+              <button type="button" id="btn-copy-billing-name" class="chip-button">
+                Aus Rechnungsadresse übernehmen
+              </button>
+            </div>
+          </div>
+
+          <div class="field-grid two-cols">
+            <div class="field-group">
+              <label for="inp-ort">Ort <span class="badge-optional">optional</span></label>
+              <input type="text" id="inp-ort" name="ort" placeholder="z. B. Gernlinden">
+            </div>
+            <div class="field-group">
+              <label for="inp-datum">Datum <span class="badge-optional">vorbelegt</span></label>
+              <input type="text" id="inp-datum" name="datum" placeholder="TT.MM.JJJJ">
+            </div>
+          </div>
+
+          <div class="signature-pad-container">
+            <div class="signature-pad-header">
+              <label for="signature-canvas">Digitale Unterschrift <span class="badge-optional">optional</span></label>
+              <button type="button" id="btn-clear-signature" class="btn-small-outline">Unterschrift löschen</button>
+            </div>
+            <p class="field-hint">
+              Sie können hier direkt mit Finger, Stift oder Maus unterschreiben – oder das Feld leer lassen und nach dem Ausdrucken klassisch per Hand auf Papier unterschreiben.
+            </p>
+            <div class="canvas-wrapper" id="canvas-wrapper">
+              <canvas id="signature-canvas" aria-label="Unterschriftsfeld"></canvas>
+              <div class="canvas-placeholder" id="canvas-placeholder">Hier unterschreiben (optional)</div>
+            </div>
+          </div>
+        </section>
+
+        <!-- 5. Aktionen: Ausdrucken & Optional Digital Übermitteln -->
+        <section class="form-section actions-section" aria-labelledby="sec-actions">
+          <div class="action-cards">
+            <!-- Karte A: Drucken / PDF lokal -->
+            <div class="action-card primary-card">
+              <h3>Ausdrucken / Als PDF speichern</h3>
+              <p>
+                Erzeugt das fertig ausgefüllte DIN-A4-Blatt zum direkten Ausdrucken auf Ihrem Drucker oder zum lokalen Speichern als PDF – ganz ohne Datenübertragung ins Internet.
+              </p>
+              <button type="button" id="btn-print-filled" class="btn-primary">
+                Ausgefülltes Formular drucken / PDF
+              </button>
+            </div>
+
+            <!-- Karte B: Optional digital übermitteln -->
+            <div class="action-card secondary-card">
+              <h3>Optional: Digital an Dorota Pawelek senden</h3>
+              <p>
+                Übermittelt Ihre Angaben verschlüsselt in die Anmeldeliste und sendet eine Kopie als DIN-A4-PDF direkt an
+                <strong id="screen-target-email">dorota.pawelek.fusspflege@gmail.com</strong>.
+              </p>
+
+              <label class="checkbox-row privacy-consent" for="chk-datenschutz">
+                <input type="checkbox" id="chk-datenschutz" name="datenschutz">
+                <span>
+                  Ich willige ein, dass meine oben eingegebenen Angaben zur Termin- und Leistungsabwicklung elektronisch an Dorota Pawelek Mobile Fußpflege übermittelt und gespeichert werden.
+                </span>
+              </label>
+
+              <button type="button" id="btn-submit-digital" class="btn-secondary">
+                Digital übermitteln
+              </button>
+
+              <div id="submit-status" class="submit-status" role="status" aria-live="polite" hidden></div>
+            </div>
+          </div>
+
+          <div class="reset-row">
+            <button type="reset" id="btn-reset-form" class="btn-text-danger">Alle Eingaben zurücksetzen</button>
+          </div>
+        </section>
+      </form>
+
+      <!-- Bildschirm-Fußzeile -->
+      <footer class="screen-footer">
+        <div>
+          <strong>Dorota Pawelek Mobile Fußpflege</strong><br>
+          Forellenstraße 17 · 82223 Eichenau
+        </div>
+        <div>
+          Telefon: <a href="tel:+491636986255">0163 6986255</a><br>
+          Mail: <a id="footer-email-link" href="mailto:dorota.pawelek.fusspflege@gmail.com">dorota.pawelek.fusspflege@gmail.com</a><br>
+          Steuernummer: 117/257/40923
+        </div>
+      </footer>
+    </div>
+  </main>
+
+  <!-- VORSCHAU-HINWEISLEISTE (nur sichtbar wenn Bildschirm-Druckvorschau aktiv) -->
+  <div id="preview-notice" class="preview-notice no-print" hidden>
+    <span>DIN-A4-Druckvorschau (1 Seite) – So wird das Dokument gedruckt:</span>
+    <div class="preview-notice-buttons">
+      <button type="button" id="btn-preview-print" class="btn-primary btn-compact">Jetzt drucken / PDF</button>
+      <button type="button" id="btn-close-preview" class="btn-small-outline">Zurück zur Bearbeitung</button>
+    </div>
+  </div>
+
+  <!-- EXAKTER 1-SEITEN-DIN-A4-DRUCKBOGEN -->
+  <article id="print-sheet" class="print-sheet" aria-label="Druckansicht Einverständniserklärung">
+    <div class="print-body">
+      <!-- Kopf mit Logo rechts wie im Original -->
+      <div class="print-top-row">
+        <div class="print-title-block">
+          <h1 class="print-doc-title">Einverständniserklärung Dienstleistungen</h1>
+          <p class="print-salutation">
+            Sehr geehrte Bewohnerinnen und Bewohner, Betreuerinnen und Betreuer, liebe Angehörige,
+          </p>
+        </div>
+        <div class="print-logo-wrap">
+          <img src="./assets/logo.png" alt="Dorota Pawelek – geprüfte Fachfußpflegerin" class="print-logo">
+        </div>
+      </div>
+
+      <div class="print-indented">
+        <p class="print-intro">
+          ich heiße Dorota und biete <span id="print-location-phrase">im Wohnzentrum ArcheNoris in Gernlinden</span> Maniküre- und Pediküre-Dienstleistungen an.<br>
+          Sind Sie interessiert?<br>
+          Ja, ich möchte:
+        </p>
+
+        <!-- Checkbox 1: Pediküre -->
+        <div class="print-service-item">
+          <div class="print-check-line">
+            <span class="print-checkbox" id="p-chk-pedikuere" aria-hidden="true"></span>
+            <span class="print-check-label">dass eine Pediküre durchgeführt wird.</span>
+          </div>
+          <ul class="print-bullets">
+            <li>Fußbad, Fußnägel schneiden und feilen, Hornhautentfernung</li>
+            <li>Hühneraugenbehandlung und -entfernung (bei Bedarf zzgl. 10,00 €)</li>
+            <li>Fußcreme mit Fußmassage</li>
+          </ul>
+        </div>
+
+        <!-- Checkbox 2: Maniküre -->
+        <div class="print-service-item">
+          <div class="print-check-line">
+            <span class="print-checkbox" id="p-chk-manikuere" aria-hidden="true"></span>
+            <span class="print-check-label">dass eine Maniküre durchgeführt wird.</span>
+          </div>
+          <ul class="print-bullets">
+            <li>Fingernägel schneiden und feilen</li>
+            <li>Handcreme mit Massage</li>
+          </ul>
+        </div>
+
+        <!-- Preise -->
+        <div class="print-prices-block">
+          <div class="print-underlined-heading">Preise</div>
+          <table class="print-price-table">
+            <tbody>
+              <tr><td>Pediküre:</td><td class="num">45,00 €</td></tr>
+              <tr><td>Hühnerauge:</td><td class="num">10,00 €</td></tr>
+              <tr><td>Maniküre:</td><td class="num">15,00 €</td></tr>
+              <tr><td>postalischer Rechnungsversand:</td><td class="num">1,00 €</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <!-- Turnus -->
+        <p class="print-turnus">
+          <span class="underline">Turnus</span>: alle 6 bis 8 Wochen. Kein Abo! Bei einem längeren Zeitraum ist der Arbeitsaufwand höher und muss durch einen Zuschlag nach Absprache bezahlt werden.
+        </p>
+
+        <!-- Bewohner-Zeile: Vorname | Nachname | Geburtsdatum | Zimmer -->
+        <div class="print-person-row">
+          <div class="print-line-field col-vorname">
+            <div class="print-field-value" id="p-vorname"></div>
+            <div class="print-field-caption">Vorname</div>
+          </div>
+          <div class="print-line-field col-nachname">
+            <div class="print-field-value" id="p-nachname"></div>
+            <div class="print-field-caption">Nachname</div>
+          </div>
+          <div class="print-line-field col-geburt">
+            <div class="print-field-value" id="p-geburtsdatum"></div>
+            <div class="print-field-caption">Geburtsdatum (freiwillig)</div>
+          </div>
+          <div class="print-line-field col-zimmer">
+            <div class="print-field-value" id="p-zimmer"></div>
+            <div class="print-field-caption">Zimmer</div>
+          </div>
+        </div>
+
+        <!-- Erschwerte Behandlung -->
+        <div class="print-erschwert-block">
+          <div class="print-check-line">
+            <span class="print-checkbox" id="p-chk-erschwert" aria-hidden="true"></span>
+            <span class="print-check-label">
+              erschwerte Behandlung <span class="print-small">(z. B. unkontrolliertes starkes Zittern)</span>
+            </span>
+          </div>
+          <div class="print-art-row">
+            <span>Art:</span>
+            <span class="print-inline-line" id="p-erschwert-art"></span>
+            <span class="print-small">(ev. Aufpreis nach Absprache)</span>
+          </div>
+        </div>
+
+        <!-- Abweichende Rechnungsadresse -->
+        <div class="print-billing-block">
+          <div class="print-billing-title">
+            Abweichende Rechnungsadresse <span class="print-small">(wenn nicht in bar gegen Quittung bezahlt wird)</span>:
+          </div>
+          <div class="print-billing-sub">Vor- und Nachname, Adresse, Telefon:</div>
+          <div class="print-billing-lines">
+            <div class="print-write-line" id="p-rechnung-line1"></div>
+            <div class="print-write-line" id="p-rechnung-line2"></div>
+          </div>
+        </div>
+
+        <!-- Rechnungsversand per Mail -->
+        <div class="print-mail-block">
+          <div class="print-check-line">
+            <span class="print-checkbox" id="p-chk-mail" aria-hidden="true"></span>
+            <span class="print-check-label">Rechnungsversand per Mail</span>
+          </div>
+          <div class="print-mail-row">
+            <span>Mail:</span>
+            <span class="print-inline-line wide" id="p-rechnung-email"></span>
+          </div>
+        </div>
+
+        <!-- Ort, Datum & Unterschrift -->
+        <div class="print-signature-row">
+          <div class="print-sig-col col-date">
+            <div class="print-sig-space">
+              <span class="print-date-value" id="p-ort-datum"></span>
+            </div>
+            <div class="print-field-caption">Ort, Datum</div>
+          </div>
+          <div class="print-sig-col col-sig">
+            <div class="print-sig-space">
+              <img id="p-signature-img" class="print-signature-img" alt="Unterschrift" hidden>
+            </div>
+            <div class="print-field-caption" id="p-signature-caption">Unterschrift (Bewohner/in bzw. Betreuer/in / Angehörige/r)</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Zweispaltige Fußzeile exakt wie Vorlage, mit neuer E-Mail -->
+    <footer class="print-footer">
+      <div class="print-footer-col">
+        <div>Dorota Pawelek Mobile Fußpflege</div>
+        <div>Forellenstraße 17</div>
+        <div>82223 Eichenau</div>
+      </div>
+      <div class="print-footer-col">
+        <div>Telefon: 0163 6986255</div>
+        <div>Mail: <span class="print-mail-link" id="p-footer-email">dorota.pawelek.fusspflege@gmail.com</span></div>
+        <div>Steuernummer: 117/257/40923</div>
+      </div>
+    </footer>
+  </article>
+
+  <script src="./config.js"></script>
+  <script src="./app.js"></script>
+</body>
+</html>
