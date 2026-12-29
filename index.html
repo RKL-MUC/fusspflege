@@ -12,6 +12,9 @@
     <div class="utility-inner">
       <span class="utility-badge">Dorota Pawelek · Geprüfte Fachfußpflegerin</span>
       <div class="utility-actions">
+        <a href="./impressum.html" id="link-impressum-top" class="btn-ghost link-btn">
+          Impressum
+        </a>
         <a href="./datenschutz.html" id="link-privacy-top" class="btn-ghost link-btn">
           Datenschutzinformation
         </a>
@@ -37,7 +40,7 @@
           </p>
           <p class="intro-text">
             ich heiße Dorota und biete <strong id="screen-location-phrase">im Wohnzentrum ArcheNoris in Gernlinden</strong>
-            Maniküre- und Pediküre-Dienstleistungen an.<br>
+            kosmetische Maniküre- und Pediküre-Dienstleistungen an.<br>
             Sind Sie interessiert?
           </p>
         </div>
@@ -70,7 +73,7 @@
                 </div>
                 <ul class="service-bullets">
                   <li>Fußbad, Fußnägel schneiden und feilen, Hornhautentfernung</li>
-                  <li>Hühneraugenbehandlung und -entfernung <span class="muted-note">(bei Bedarf zzgl. 10,00 €)</span></li>
+                  <li>Kosmetische Behandlung oberflächlicher Hühneraugen <span class="muted-note">(bei Bedarf zzgl. 10,00 €)</span></li>
                   <li>Fußcreme mit Fußmassage</li>
                 </ul>
               </div>
@@ -100,6 +103,10 @@
                 <div><dt>Maniküre:</dt><dd>15,00 €</dd></div>
                 <div><dt>Postalischer Rechnungsversand:</dt><dd>1,00 €</dd></div>
               </dl>
+              <p class="tax-price-note">
+                Endpreise inkl. Anfahrt. Gemäß § 19 UStG wird keine Umsatzsteuer berechnet.<br>
+                <span>Hinweis: Kosmetische Fuß- und Handpflege (keine medizinische Podologie/Heilkunde).</span>
+              </p>
             </div>
             <div class="turnus-card">
               <h3>Turnus &amp; Hinweis</h3>
@@ -279,18 +286,18 @@
 
             <!-- Karte B: Optional digital übermitteln -->
             <div class="action-card secondary-card">
-              <h3>Optional: Digital an Dorota Pawelek senden</h3>
+              <h3>Optional: Unverbindliche Anfrage digital senden</h3>
               <p>
-                Übermittelt Ihre Angaben verschlüsselt in die Anmeldeliste und sendet eine Kopie als DIN-A4-PDF direkt an
+                Übermittelt Ihre Angaben als <strong>unverbindliche Termin- und Leistungsanfrage</strong> (kein Abo, noch kein kostenpflichtiger Online-Vertrag per Klick – abgerechnet wird erst nach durchgeführter Behandlung vor Ort) direkt an
                 <strong id="screen-target-email">dorota.pawelek.fusspflege@gmail.com</strong>.
               </p>
 
               <label class="checkbox-row privacy-consent" for="chk-datenschutz">
                 <input type="checkbox" id="chk-datenschutz" name="datenschutz">
                 <span>
-                  Ich willige ein, dass meine oben eingegebenen Angaben gemäß der
+                  Ich willige ausdrücklich ein, dass meine oben eingegebenen Angaben – einschließlich etwaiger freiwilliger gesundheits-/motorikbezogener Hinweise zur sicheren Pflege (Art. 6 Abs. 1 lit. a, Art. 9 Abs. 2 lit. a DSGVO) – gemäß der
                   <a href="./datenschutz.html" id="link-privacy-inline" target="_blank" rel="noopener">Datenschutzinformation</a>
-                  (druckbar &amp; als PDF verfügbar) zur Termin- und Leistungsabwicklung elektronisch an Dorota Pawelek Mobile Fußpflege übermittelt und gespeichert werden.
+                  elektronisch an Dorota Pawelek Mobile Fußpflege übermittelt und gespeichert werden.
                 </span>
               </label>
 
@@ -298,7 +305,7 @@
                 <label class="checkbox-row" for="chk-send-copy">
                   <input type="checkbox" id="chk-send-copy" name="sendCopy">
                   <span>
-                    Mir die <strong>Datenschutzinformation</strong> sowie eine <strong>Kopie meiner Einverständniserklärung</strong> als PDF per E-Mail zusenden
+                    Mir die <strong>Datenschutzinformation</strong> sowie eine <strong>Kopie meiner Angaben</strong> als PDF per E-Mail zusenden
                   </span>
                 </label>
                 <div class="field-group customer-copy-email-wrap" id="copy-email-wrap" hidden>
@@ -313,7 +320,7 @@
               </div>
 
               <button type="button" id="btn-submit-digital" class="btn-secondary">
-                Digital übermitteln
+                Anfrage &amp; Einverständnis unverbindlich senden
               </button>
 
               <div id="submit-status" class="submit-status" role="status" aria-live="polite" hidden></div>
@@ -331,12 +338,18 @@
         <div>
           <strong>Dorota Pawelek Mobile Fußpflege</strong><br>
           Forellenstraße 17 · 82223 Eichenau<br>
-          <a href="./datenschutz.html" id="link-privacy-footer">Datenschutzinformation (Druck &amp; PDF-Versand)</a>
+          <nav class="footer-legal-links" aria-label="Rechtliche Informationen">
+            <a href="./impressum.html" id="link-impressum-footer">Impressum</a>
+            <span aria-hidden="true">·</span>
+            <a href="./impressum.html#widerruf" id="link-widerruf-footer">Widerrufsinformation</a>
+            <span aria-hidden="true">·</span>
+            <a href="./datenschutz.html" id="link-privacy-footer">Datenschutzinformation (Druck &amp; PDF)</a>
+          </nav>
         </div>
         <div>
           Telefon: <a href="tel:+491636986255">0163 6986255</a><br>
           Mail: <a id="footer-email-link" href="mailto:dorota.pawelek.fusspflege@gmail.com">dorota.pawelek.fusspflege@gmail.com</a><br>
-          Steuernummer: 117/257/40923
+          Kleinunternehmerin gem. § 19 UStG
         </div>
       </footer>
     </div>
@@ -369,7 +382,7 @@
 
       <div class="print-indented">
         <p class="print-intro">
-          ich heiße Dorota und biete <span id="print-location-phrase">im Wohnzentrum ArcheNoris in Gernlinden</span> Maniküre- und Pediküre-Dienstleistungen an.<br>
+          ich heiße Dorota und biete <span id="print-location-phrase">im Wohnzentrum ArcheNoris in Gernlinden</span> kosmetische Maniküre- und Pediküre-Dienstleistungen an.<br>
           Sind Sie interessiert?<br>
           Ja, ich möchte:
         </p>
@@ -382,7 +395,7 @@
           </div>
           <ul class="print-bullets">
             <li>Fußbad, Fußnägel schneiden und feilen, Hornhautentfernung</li>
-            <li>Hühneraugenbehandlung und -entfernung (bei Bedarf zzgl. 10,00 €)</li>
+            <li>Kosmetische Behandlung oberflächlicher Hühneraugen (bei Bedarf zzgl. 10,00 €)</li>
             <li>Fußcreme mit Fußmassage</li>
           </ul>
         </div>
@@ -410,6 +423,7 @@
               <tr><td>postalischer Rechnungsversand:</td><td class="num">1,00 €</td></tr>
             </tbody>
           </table>
+          <div class="print-tax-note">Endpreise inkl. Anfahrt. Gemäß § 19 UStG wird keine Umsatzsteuer berechnet (kosmetische Pflege, keine medizinische Podologie).</div>
         </div>
 
         <!-- Turnus -->
@@ -504,7 +518,7 @@
       <div class="print-footer-col">
         <div>Telefon: 0163 6986255</div>
         <div>Mail: <span class="print-mail-link" id="p-footer-email">dorota.pawelek.fusspflege@gmail.com</span></div>
-        <div>Steuernummer: 117/257/40923</div>
+        <div>Kleinunternehmerin gem. § 19 UStG</div>
       </div>
     </footer>
   </article>

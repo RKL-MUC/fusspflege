@@ -104,13 +104,24 @@
   footerLink.textContent = CONTACT_EMAIL;
   footerLink.href = "mailto:" + CONTACT_EMAIL;
 
-  // ?ort=... Parameter an Datenschutz-Links weitergeben
+  // ?ort=... Parameter an Datenschutz- & Impressums-Links weitergeben
   if (window.location.search) {
     const privacyHref = "./datenschutz.html" + window.location.search;
     ["link-privacy-top", "link-privacy-inline", "link-privacy-footer"].forEach(function (id) {
       const el = document.getElementById(id);
       if (el) el.href = privacyHref;
     });
+
+    const impressumHref = "./impressum.html" + window.location.search;
+    ["link-impressum-top", "link-impressum-footer"].forEach(function (id) {
+      const el = document.getElementById(id);
+      if (el) el.href = impressumHref;
+    });
+
+    const widerrufEl = document.getElementById("link-widerruf-footer");
+    if (widerrufEl) {
+      widerrufEl.href = "./impressum.html" + window.location.search + "#widerruf";
+    }
   }
 
   // Aktuelles Tagesdatum vorbelegen (TT.MM.JJJJ)

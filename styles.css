@@ -339,6 +339,27 @@ body {
   font-weight: 600;
 }
 
+.tax-price-note {
+  margin: 0.6rem 0 0;
+  padding-top: 0.5rem;
+  border-top: 1px dashed var(--border);
+  font-size: 0.8rem;
+  line-height: 1.38;
+  color: var(--text-muted);
+}
+
+.footer-legal-links {
+  margin-top: 0.35rem;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+  align-items: center;
+}
+
+.footer-legal-links a {
+  font-weight: 600;
+}
+
 .turnus-card p {
   margin: 0;
   font-size: 0.92rem;
@@ -929,6 +950,13 @@ body.preview-mode .print-sheet {
   min-width: 22mm;
 }
 
+.print-tax-note {
+  margin-top: 0.8mm;
+  margin-left: 4mm;
+  font-size: 8.6pt;
+  color: #333;
+}
+
 .print-turnus {
   margin: 2.5mm 0 4.5mm;
   font-size: 10.5pt;
@@ -1277,7 +1305,46 @@ body.preview-mode .print-sheet {
 
 .privacy-bottom-back {
   margin-top: 1.15rem;
-  text-align: center;
+  display: flex;
+  justify-content: center;
+  gap: 0.65rem;
+  flex-wrap: wrap;
+}
+
+.legal-page-wrapper {
+  margin-top: 1.5rem;
+}
+
+.legal-divider {
+  border: none;
+  border-top: 1.5px solid var(--border);
+  margin: 1.6rem 0;
+}
+
+.legal-callout-box {
+  background: #f8fafa;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 1rem 1.2rem;
+  margin-top: 0.75rem;
+}
+
+.legal-callout-box h3 {
+  margin: 0.8rem 0 0.4rem;
+  font-size: 10.8pt;
+  color: var(--brand-dark);
+}
+
+.legal-callout-box h3:first-child {
+  margin-top: 0;
+}
+
+.withdrawal-sample {
+  background: #fff;
+  border: 1px dashed #b5c4c6;
+  border-radius: 6px;
+  padding: 0.75rem 0.9rem;
+  font-size: 9.6pt;
 }
 
 @media (max-width: 740px) {
@@ -1363,42 +1430,42 @@ body.preview-mode .print-sheet {
     box-shadow: none !important;
     border-radius: 0 !important;
     padding: 0 !important;
-    font-size: 10pt !important;
-    line-height: 1.36 !important;
+    font-size: 9.5pt !important;
+    line-height: 1.33 !important;
   }
 
   body.privacy-page .privacy-doc-header {
-    margin-bottom: 4mm !important;
-    padding-bottom: 3mm !important;
+    margin-bottom: 3.2mm !important;
+    padding-bottom: 2.5mm !important;
   }
 
   body.privacy-page .privacy-doc-logo-wrap {
-    flex: 0 0 62mm !important;
+    flex: 0 0 58mm !important;
   }
 
   body.privacy-page .privacy-doc-logo {
-    width: 62mm !important;
+    width: 58mm !important;
   }
 
   body.privacy-page .privacy-section {
-    margin-top: 3.2mm !important;
+    margin-top: 2.6mm !important;
   }
 
   body.privacy-page .privacy-section h2 {
-    font-size: 11pt !important;
-    margin-bottom: 1.2mm !important;
+    font-size: 10.5pt !important;
+    margin-bottom: 0.9mm !important;
   }
 
   body.privacy-page .privacy-doc-content p {
-    margin-bottom: 1.8mm !important;
+    margin-bottom: 1.4mm !important;
   }
 
   body.privacy-page .privacy-section ul {
-    margin: 1mm 0 2mm !important;
+    margin: 0.8mm 0 1.6mm !important;
   }
 
   body.privacy-page .privacy-section li {
-    margin-bottom: 1mm !important;
+    margin-bottom: 0.8mm !important;
   }
 
   body.privacy-page .privacy-section {

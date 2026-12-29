@@ -21,7 +21,7 @@
     footerEmailEl.textContent = CONTACT_EMAIL;
   }
 
-  // ?ort=... Parameter beim Zurück-Link erhalten
+  // ?ort=... Parameter beim Zurück- & Impressums-Link erhalten
   const search = window.location.search || "";
   if (search) {
     const backUrl = "./index.html" + search;
@@ -29,6 +29,12 @@
     const linkBottom = document.getElementById("link-back-bottom");
     if (linkTop) linkTop.href = backUrl;
     if (linkBottom) linkBottom.href = backUrl;
+
+    const impUrl = "./impressum.html" + search;
+    const impTop = document.getElementById("link-impressum-top");
+    const impBottom = document.getElementById("link-impressum-bottom");
+    if (impTop) impTop.href = impUrl;
+    if (impBottom) impBottom.href = impUrl;
   }
 
   // Druckbuttons

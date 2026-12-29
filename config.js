@@ -11,11 +11,10 @@ window.FUSSPFLEGE_CONFIG = {
   // z. B. ?ort=im+Haus+Sonnenschein oder ?ort=mobil+bei+Ihnen+zu+Hause)
   defaultLocationPhrase: "im Wohnzentrum ArcheNoris in Gernlinden",
 
-  // Kontaktdaten (werden im Formular, im A4-Drucklayout und in Hinweisen verwendet)
+  // Öffentliche Kontaktdaten (gemäß § 5 DDG ohne Veröffentlichung der privaten Finanzamts-Steuernummer)
   providerName: "Dorota Pawelek Mobile Fußpflege",
   street: "Forellenstraße 17",
   city: "82223 Eichenau",
   phone: "0163 6986255",
-  email: "dorota.pawelek.fusspflege@gmail.com",
-  taxNumber: "117/257/40923"
+  email: "dorota.pawelek.fusspflege@gmail.com"
 };
