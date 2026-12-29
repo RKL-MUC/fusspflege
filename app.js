@@ -21,9 +21,6 @@
   const inpZimmer = document.getElementById("inp-zimmer");
   const btnNoRoom = document.getElementById("btn-no-room");
 
-  const chkErschwert = document.getElementById("chk-erschwert");
-  const inpErschwertArt = document.getElementById("inp-erschwert-art");
-
   const inpRechnungName = document.getElementById("inp-rechnung-name");
   const inpRechnungTelefon = document.getElementById("inp-rechnung-telefon");
   const inpRechnungStrasse = document.getElementById("inp-rechnung-strasse");
@@ -63,8 +60,6 @@
   const pNachname = document.getElementById("p-nachname");
   const pGeburtsdatum = document.getElementById("p-geburtsdatum");
   const pZimmer = document.getElementById("p-zimmer");
-  const pChkErschwert = document.getElementById("p-chk-erschwert");
-  const pErschwertArt = document.getElementById("p-erschwert-art");
   const pRechnungLine1 = document.getElementById("p-rechnung-line1");
   const pRechnungLine2 = document.getElementById("p-rechnung-line2");
   const pChkMail = document.getElementById("p-chk-mail");
@@ -253,14 +248,6 @@
     syncPrintSheet();
   });
 
-  // Auto-Häkchen setzen, wenn Text in bedingte Felder getippt wird
-  inpErschwertArt.addEventListener("input", function () {
-    if (inpErschwertArt.value.trim() !== "" && !chkErschwert.checked) {
-      chkErschwert.checked = true;
-    }
-    syncPrintSheet();
-  });
-
   inpRechnungEmail.addEventListener("input", function () {
     if (inpRechnungEmail.value.trim() !== "" && !chkRechnungMail.checked) {
       chkRechnungMail.checked = true;
@@ -333,8 +320,6 @@
       nachname: inpNachname.value.trim(),
       geburtsdatum: inpGeburtsdatum.value.trim(),
       zimmer: inpZimmer.value.trim(),
-      erschwert: chkErschwert.checked,
-      erschwertArt: inpErschwertArt.value.trim(),
       rechnungName: inpRechnungName.value.trim(),
       rechnungStrasse: inpRechnungStrasse.value.trim(),
       rechnungOrt: inpRechnungOrt.value.trim(),
@@ -361,8 +346,6 @@
       pNachname.textContent = "";
       pGeburtsdatum.textContent = "";
       pZimmer.textContent = "";
-      setPrintCheckbox(pChkErschwert, false);
-      pErschwertArt.textContent = "";
       pRechnungLine1.textContent = "";
       pRechnungLine2.textContent = "";
       setPrintCheckbox(pChkMail, false);
@@ -381,9 +364,6 @@
     pNachname.textContent = d.nachname;
     pGeburtsdatum.textContent = d.geburtsdatum;
     pZimmer.textContent = d.zimmer;
-
-    setPrintCheckbox(pChkErschwert, d.erschwert);
-    pErschwertArt.textContent = d.erschwertArt;
 
     // Rechnungsadresse kompakt auf 2 Zeilen verteilen
     const line1Parts = [d.rechnungName, d.rechnungStrasse].filter(Boolean);

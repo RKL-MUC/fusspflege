@@ -152,21 +152,6 @@
               <span class="field-hint">Falls keine Zimmernummer vorhanden ist, bitte <strong>keins</strong> eintragen.</span>
             </div>
           </div>
-
-          <!-- Erschwerte Behandlung -->
-          <div class="special-condition-box">
-            <label class="checkbox-row" for="chk-erschwert">
-              <input type="checkbox" id="chk-erschwert" name="erschwert">
-              <span>
-                <strong>erschwerte Behandlung</strong>
-                <span class="muted-note">(z. B. unkontrolliertes starkes Zittern)</span>
-              </span>
-            </label>
-            <div class="field-group conditional-indent" id="erschwert-details-wrap">
-              <label for="inp-erschwert-art">Art der erschwerten Behandlung <span class="muted-note">(ev. Aufpreis nach Absprache)</span></label>
-              <input type="text" id="inp-erschwert-art" name="erschwertArt" placeholder="Bitte kurz beschreiben, z. B. starkes Zittern / Demenz / Bettlägerigkeit">
-            </div>
-          </div>
         </section>
 
         <!-- 3. Abrechnung & Rechnungsadresse -->
@@ -295,9 +280,9 @@
               <label class="checkbox-row privacy-consent" for="chk-datenschutz">
                 <input type="checkbox" id="chk-datenschutz" name="datenschutz">
                 <span>
-                  Ich willige ausdrücklich ein, dass meine oben eingegebenen Angaben – einschließlich etwaiger freiwilliger gesundheits-/motorikbezogener Hinweise zur sicheren Pflege (Art. 6 Abs. 1 lit. a, Art. 9 Abs. 2 lit. a DSGVO) – gemäß der
+                  Ich willige ein, dass meine oben eingegebenen Angaben (Art. 6 Abs. 1 lit. a DSGVO) gemäß der
                   <a href="./datenschutz.html" id="link-privacy-inline" target="_blank" rel="noopener">Datenschutzinformation</a>
-                  elektronisch an Dorota Pawelek Mobile Fußpflege übermittelt und gespeichert werden.
+                  zur Bearbeitung meiner Anfrage elektronisch an Dorota Pawelek Mobile Fußpflege übermittelt und gespeichert werden.
                 </span>
               </label>
 
@@ -448,21 +433,6 @@
           <div class="print-line-field col-zimmer">
             <div class="print-field-value" id="p-zimmer"></div>
             <div class="print-field-caption">Zimmer</div>
-          </div>
-        </div>
-
-        <!-- Erschwerte Behandlung -->
-        <div class="print-erschwert-block">
-          <div class="print-check-line">
-            <span class="print-checkbox" id="p-chk-erschwert" aria-hidden="true"></span>
-            <span class="print-check-label">
-              erschwerte Behandlung <span class="print-small">(z. B. unkontrolliertes starkes Zittern)</span>
-            </span>
-          </div>
-          <div class="print-art-row">
-            <span>Art:</span>
-            <span class="print-inline-line" id="p-erschwert-art"></span>
-            <span class="print-small">(ev. Aufpreis nach Absprache)</span>
           </div>
         </div>
 
